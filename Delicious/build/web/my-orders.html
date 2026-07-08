@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders - Delicious Restaurant</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .back-btn, .proceed-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #d32f2f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover,
+        .proceed-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f44336;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        #orders-container {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<!-- ... existing code ... -->
+<body>
+    <!-- Add this script at the beginning of the body -->
+<script>
+    if (!sessionStorage.getItem('sessionActive')) {
+        alert('Your session has expired. Please log in again.');
+        window.location.href = 'index.html';
+    }
+</script>
+    <div class="container">
+        <a href="menu.html" class="back-btn">← Back to Menu</a>
+        
+        <div id="orders-container">
+            <!-- Orders will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // Fetch order history
+        fetch('order-history')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('orders-container').innerHTML = html;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('orders-container').innerHTML = `
+                    <div class="error">
+                        <p>Error loading orders. Please try again later.</p>
+                    </div>
+                `;
+            });
+    </script>
+</body>
+</html>

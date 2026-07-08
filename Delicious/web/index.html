@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Delicious</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Reset and font */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://thumbs.dreamstime.com/b/hamburger-french-fries-fried-chicken-takeaway-containers-wooden-background-food-delivery-fast-concept-banner-148651717.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Card-style login container */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #d84315;
+            font-size: 28px;
+        }
+
+        /* Inputs and button styling */
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #d84315;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #bf360c;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #d84315;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+                margin: 0 15px;
+            }
+        }
+    </style>
+</head>
+<!-- ... existing code ... -->
+<body>
+    <div class="container">
+        <h2>Delicious </h2>
+        <form action="LoginServ" method="post" onsubmit="return validateLogin()">
+            <input type="email" name="uemail" id="uemail" placeholder="Email" required><br>
+            <input type="password" name="upassword" id="upassword" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="reg.html">Register here</a></p>
+    </div>
+
+    <script>
+        function validateLogin() {
+            const email = document.getElementById('uemail').value;
+            const password = document.getElementById('upassword').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return false;
+            }
+            
+            return true;
+        }
+        sessionStorage.removeItem('sessionActive');
+        
+    </script>
+</body>
+</html>

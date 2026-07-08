@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Restaurant - Full Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css"/>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f8f4f0;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(211, 47, 47, 0.2);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #d32f2f;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-container {
+            position: relative;
+            width: 350px;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            background: #fff;
+        }
+        
+        #searchInput:focus {
+            border-color: #d32f2f;
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #d32f2f;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(183, 28, 28, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 37, 47, 0.3);
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+        
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-info h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .category-info p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .items-container {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+        
+        .category-title {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+        
+        .category-title i {
+            color: #d32f2f;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            height: 150px;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .item-header {
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .item-desc {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-price {
+            font-weight: 700;
+            color: #d32f2f;
+            font-size: 1.2rem;
+        }
+        
+        .item-controls input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            background: #fff;
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #d32f2f;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #7f8c8d;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-container {
+                width: 100%;
+            }
+            
+            .categories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Delicious <span>Restaurant</span></h1>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search menu items...">
+            </div>
+            
+            <div class="header-controls">
+                <a href="my-orders.html" class="btn btn-secondary">
+                    <i class="fas fa-receipt"></i> My Orders
+                </a>
+                <a href="payment.html" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> View Cart
+                </a>
+                <a href="logout" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+                </div>
+        </header>
+        
+        <div class="categories-container" id="categoriesContainer">
+            <!-- Category cards will be dynamically inserted here -->
+        </div>
+        
+        <div class="items-container" id="itemsContainer">
+            <button class="back-button" id="backButton">
+                <i class="fas fa-arrow-left"></i> Back to Categories
+            </button>
+            
+            <h2 class="category-title" id="categoryTitle">
+                <i class="fas fa-pizza-slice"></i> Pizzas
+            </h2>
+             <form id="order-form" action="OrderServ" method="post">
+                <div class="menu-items" id="menuItems">
+                    <!-- Menu items will be dynamically inserted here -->
+                </div>
+                
+                <div id="payment-controls" style="text-align: center; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Place Order
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        
+        <div class="footer">
+            <p>© 2023 Delicious Restaurant. All rights reserved.</p>
+            <p>Experience the finest flavors in town!</p>
+        </div>
+    </div>
+    
+    <script>
+      
+        // Menu data with proper image URLs
+        const menuData = [
+            {
+                id: "pizzas",
+                name: "Pizzas",
+                icon: "fa-pizza-slice",
+                description: "Delicious hand-tossed pizzas with fresh ingredients and homemade sauce",
+                image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                items: [
+                    {
+                        id: 1,
+                        name: "Margherita Pizza",
+                        description: "Fresh tomatoes, mozzarella, basil",
+                        price: 12.99,
+                        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkZ8f7ChXjXhappeuUq32RTZ7LuVKmx9TCbw&s"
+                    },
+                    {
+                        id: 2,
+                        name: "Pepperoni Pizza",
+                        description: "Classic pepperoni with extra cheese",
+                        price: 14.99,
+                        image: "https://www.shutterstock.com/image-photo/delicious-peperoni-pizza-photo-top-260nw-2517655615.jpg"
+                    },
+                    {
+                        id: 3,
+                        name: "Veggie Supreme",
+                        description: "Bell peppers, mushrooms, olives, onions",
+                        price: 15.99,
+                        image: "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                    }
+                ]
+            },
+            {
+                id: "burgers",
+                name: "Burgers",
+                icon: "fa-burger",
+                description: "Juicy burgers with premium beef and fresh toppings",
+                image: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                items: [
+                    {
+                        id: 4,
+                        name: "Classic Burger",
+                        description: "Beef patty with lettuce and tomato",
+                        price: 9.99,
+                        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                    },
+                    {
+                        id: 5,
+                        name: "Cheeseburger",
+                        description: "Classic burger with American cheese",
+                        price: 10.99,
+                        image: "https://www.shutterstock.com/image-photo/plain-beef-burger-cheese-on-600nw-1069861910.jpg"
+                    },
+                    {
+                        id: 6,
+                        name: "BBQ Bacon Burger",
+                        description: "Smoky BBQ sauce with crispy bacon",
+                        price: 12.99,
+                        image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                    }
+                ]
+            },
+            {
+                id: "biryani",
+                name: "Biryani",
+                icon: "fa-utensils",
+                description: "Authentic Indian biryanis with aromatic spices",
+                image: "https://www.shutterstock.com/image-photo/hyderabadi-chicken-biryani-food-photos-600nw-1980921722.jpg",
+                items: [
+                    {
+                        id: 7,
+                        name: "Chicken Biryani",
+                        description: "Fragrant basmati rice with tender chicken pieces",
+                        price: 15.99,
+                        image: "https://www.shutterstock.com/image-photo/traditional-chicken-biryani-served-brass-600nw-2622739739.jpg"
+                    },
+                    {
+                        id: 8,
+                        name: "Vegetable Biryani",
+                        description: "Aromatic rice with mixed vegetables",
+                        price: 12.99,
+                        image: "https://www.shutterstock.com/image-photo/veg-biryani-tempting-600nw-2583130989.jpg"
+                    },
+                    {
+                        id: 9,
+                        name: "Hyderabadi Dum Biryani",
+                        description: "Authentic slow-cooked biryani with spices",
+                        price: 17.99,
+                        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Kj6KkKSasQGpwgArE1hH67vztsK2J2jbMaX1wNvLWTdVXO1nJyK_3YZ8dGspn3HDb_I&usqp=CAU"
+                    }
+                ]
+            },
+            {
+                id: "chicken",
+                name: "Chicken Buckets",
+                icon: "fa-drumstick-bite",
+                description: "Crispy chicken buckets and wings",
+                image: "https://i.pinimg.com/736x/fd/d6/24/fdd624b4cee0b0bb4a7effec0a033767.jpg",
+                items: [
+                    {
+                        id: 10,
+                        name: "Original Recipe Bucket",
+                        description: "8 pieces of our signature fried chicken",
+                        price: 19.99,
+                        image: "https://www.shutterstock.com/image-photo/kiev-ukraine-september-21-2019-260nw-1510251329.jpg"
+                    },
+                    {
+                        id: 11,
+                        name: "Popcorn Chicken",
+                        description: "Bite-sized crispy chicken pieces",
+                        price: 8.99,
+                        image: "https://www.recipetineats.com/tachyon/2025/01/Popcorn-chicken_2-close-up.jpg?resize=500%2C500"
+                    },
+                    {
+                        id: 12,
+                        name: "Spicy Wings (6 pcs)",
+                        description: "Hot and crispy chicken wings",
+                        price: 10.99,
+                        image: "https://www.shutterstock.com/image-photo/fried-chicken-isolated-on-white-260nw-1673639884.jpg"
+                    }
+                ]
+            },
+            {
+                id: "icecream",
+                name: "Ice Creams",
+                icon: "fa-ice-cream",
+                description: "Creamy homemade ice creams and desserts",
+                image: "https://images.unsplash.com/photo-1560008581-09826d1de69e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                items: [
+                    {
+                        id: 13,
+                        name: "Vanilla Bean",
+                        description: "Classic vanilla with real bean specks",
+                        price: 4.99,
+                        image: "https://www.shutterstock.com/image-photo/sweet-homemade-vanilla-bean-ice-260nw-2425051593.jpg"
+                    },
+                    {
+                        id: 14,
+                        name: "Chocolate Fudge",
+                        description: "Rich chocolate with fudge swirls",
+                        price: 5.99,
+                        image: "https://www.shutterstock.com/image-photo/chocolate-sorbet-on-wooden-background-600nw-1851227275.jpg"
+                    },
+                    {
+                        id: 15,
+                        name: "Strawberry Cheesecake",
+                        description: "Creamy cheesecake with strawberry swirls",
+                        price: 5.99,
+                        image: "https://images.unsplash.com/photo-1556910096-6f5e72db6803?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                    }
+                ]
+            },
+            {
+                id: "beverages",
+                name: "Beverages",
+                icon: "fa-glass-whiskey",
+                description: "Refreshing drinks and beverages",
+                image: "https://www.shutterstock.com/image-photo/variety-takeaway-drink-options-including-260nw-2496910213.jpg",
+                items: [
+                    {
+                        id: 16,
+                        name: "Pepsi",
+                        description: "Regular or Diet",
+                        price: 2.49,
+                        image: "https://www.shutterstock.com/image-photo/studio-shot-photo-floating-can-260nw-2515479259.jpg"
+                    },
+                    {
+                        id: 17,
+                        name: "Mango Lassi",
+                        description: "Refreshing yogurt drink",
+                        price: 3.99,
+                        image: "https://img.freepik.com/free-photo/delicious-indian-mango-drink-high-angle_23-2148734680.jpg?semt=ais_hybrid&w=740"
+                    },
+                    {
+                        id: 18,
+                        name: "Iced Tea",
+                        description: "Sweetened or Unsweetened",
+                        price: 2.99,
+                        image: "https://www.shutterstock.com/image-photo/glass-iced-lemon-tea-restaurant-260nw-2347137535.jpg"
+                    }
+                ]
+            }
+        ];
+        
+        
+
+        // DOM elements
+        const categoriesContainer = document.getElementById('categoriesContainer');
+        const itemsContainer = document.getElementById('itemsContainer');
+        const menuItems = document.getElementById('menuItems');
+        const backButton = document.getElementById('backButton');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const searchInput = document.getElementById('searchInput');
+
+        // Render category cards
+        function renderCategories() {
+            categoriesContainer.innerHTML = '';
+            
+            menuData.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.dataset.category = category.id;
+                
+                card.innerHTML = `
+                    <div class="category-image">
+                        <img src="${category.image}" alt="${category.name}">
+                    </div>
+                    <div class="category-info">
+                        <h2>${category.name}</h2>
+                        <p>${category.description}</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => showCategoryItems(category.id));
+                categoriesContainer.appendChild(card);
+            });
+        }
+
+        // Show items for a specific category
+        function showCategoryItems(categoryId) {
+            const category = menuData.find(cat => cat.id === categoryId);
+            if (!category) return;
+            
+            // Update UI
+            categoriesContainer.style.display = 'none';
+            itemsContainer.style.display = 'block';
+            
+            // Update category title
+            categoryTitle.innerHTML = `<i class="fas ${category.icon}"></i> ${category.name}`;
+            
+            // Render items
+            renderItems(category.items);
+        }
+
+        // Render menu items
+        function renderItems(items) {
+            menuItems.innerHTML = '';
+            
+            if (items.length === 0) {
+                menuItems.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No items found</h3>
+                        <p>Try adjusting your search or browse other categories</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'menu-item';
+                
+                itemElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-info">
+                        <div class="item-header">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-desc">${item.description}</div>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-price">$${item.price.toFixed(2)}</div>
+                            <div class="item-controls">
+                                <input type="number" name="item_${item.id}" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                menuItems.appendChild(itemElement);
+            });
+        }
+
+        // Back to categories
+        backButton.addEventListener('click', () => {
+            categoriesContainer.style.display = 'grid';
+            itemsContainer.style.display = 'none';
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                renderCategories();
+                return;
+            }
+            
+            // Filter categories that match search term
+            const matchingCategories = menuData.filter(category => 
+                category.name.toLowerCase().includes(searchTerm) || 
+                category.description.toLowerCase().includes(searchTerm)
+            );
+            
+            // Filter items that match search term
+            const matchingItems = [];
+            menuData.forEach(category => {
+                category.items.forEach(item => {
+                    if (item.name.toLowerCase().includes(searchTerm) || 
+                        item.description.toLowerCase().includes(searchTerm)) {
+                        matchingItems.push({...item, category: category.name});
+                    }
+                });
+            });
+            
+            // Update UI based on results
+            if (matchingCategories.length > 0 || matchingItems.length > 0) {
+                categoriesContainer.innerHTML = '';
+                
+                // Show matching categories
+                matchingCategories.forEach(category => {
+                    const card = document.createElement('div');
+                    card.className = 'category-card';
+                    card.dataset.category = category.id;
+                    
+                    card.innerHTML = `
+                        <div class="category-image">
+                            <img src="${category.image}" alt="${category.name}">
+                        </div>
+                        <div class="category-info">
+                            <h2>${category.name}</h2>
+                            <p>${category.description}</p>
+                        </div>
+                    `;
+                    
+                    card.addEventListener('click', () => showCategoryItems(category.id));
+                    categoriesContainer.appendChild(card);
+                });
+                
+                // Show matching items
+                if (matchingItems.length > 0) {
+                    const itemsHeader = document.createElement('h2');
+                    itemsHeader.style.margin = '20px 0 10px 15px';
+                    itemsHeader.style.color = '#2c3e50';
+                    itemsHeader.textContent = 'Matching Items:';
+                    categoriesContainer.appendChild(itemsHeader);
+                    
+                    matchingItems.forEach(item => {
+                        const itemCard = document.createElement('div');
+                        itemCard.className = 'category-card';
+                        
+                        itemCard.innerHTML = `
+                            <div class="category-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="category-info">
+                                <h2>${item.name}</h2>
+                                <p>${item.description}</p>
+                                <p><strong>Category:</strong> ${item.category}</p>
+                                <p><strong>Price:</strong> $${item.price.toFixed(2)}</p>
+                            </div>
+                        `;
+                        
+                        categoriesContainer.appendChild(itemCard);
+                    });
+                }
+            } else {
+                categoriesContainer.innerHTML = `
+                    <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #d32f2f; margin-bottom: 20px;"></i>
+                        <h3>No results found</h3>
+                        <p>Try different search terms or browse our categories</p>
+                    </div>
+                `;
+            }
+        });
+        
+   // Add this function to update the payment button visibility
+function updatePaymentButton() {
+    const paymentControls = document.getElementById('payment-controls');
+    const quantityInputs = document.querySelectorAll('input[type="number"]');
+    let hasItems = false;
+    
+    quantityInputs.forEach(input => {
+        if (parseInt(input.value) > 0) {
+            hasItems = true;
+        }
+    });
+    
+    paymentControls.style.display = hasItems ? 'block' : 'none';
+}
+
+// Add this event listener after rendering items
+function renderItems(items) {
+    menuItems.innerHTML = '';
+    
+    if (items.length === 0) {
+        menuItems.innerHTML = `
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <h3>No items found</h3>
+                <p>Try adjusting your search or browse other categories</p>
+            </div>
+        `;
+        return;
+    }
+    
+    items.forEach(item => {
+        const itemElement = document.createElement('div');
+        itemElement.className = 'menu-item';
+        
+        itemElement.innerHTML = `
+            <div class="item-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="item-info">
+                <div class="item-header">
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-desc">${item.description}</div>
+                </div>
+                <div class="item-footer">
+                    <div class="item-price">$${item.price.toFixed(2)}</div>
+                    <div class="item-controls">
+                        <input type="number" name="item_${item.id}" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Add event listener to each quantity input
+        const quantityInput = itemElement.querySelector('input[type="number"]');
+        quantityInput.addEventListener('change', updatePaymentButton);
+        
+        menuItems.appendChild(itemElement);
+    });
+    
+    // Initialize the payment button state
+    updatePaymentButton();
+}
+
+        // Initialize the page
+        renderCategories();
+    </script>
+</body>
+</html>

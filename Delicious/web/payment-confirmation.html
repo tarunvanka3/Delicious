@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation | Delicious Restaurant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .icon {
+            font-size: 50px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 30px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+    </style>
+</head>
+<!-- ... existing code ... -->
+<body>
+    <!-- Add this script at the beginning of the body -->
+<script>
+    if (!sessionStorage.getItem('sessionActive')) {
+        alert('Your session has expired. Please log in again.');
+        window.location.href = 'index.html';
+    } else {
+        // Clear session after successful payment
+        sessionStorage.removeItem('sessionActive');
+    }
+</script>
+    <div class="container">
+        <div class="icon">✓</div>
+        <h1>Payment Successful</h1>
+        <p>Thank you for your order! Your payment has been processed successfully.</p>
+        <p>Order ID: #<span id="order-id">${generateOrderId()}</span></p>
+        <p>We've sent a confirmation to your email.</p>
+        <a href="my-orders.html" class="btn">View My Orders</a>
+    </div>
+
+    <script>
+        function generateOrderId() {
+            return Math.floor(100000 + Math.random() * 900000);
+        }
+        document.getElementById('order-id').textContent = generateOrderId();
+    </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Delicious Restaurant</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d32f2f;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .payment-section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.2em;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .card-details {
+            display: flex;
+            gap: 15px;
+        }
+        .card-details .form-group {
+            flex: 1;
+        }
+        .btn {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+        .order-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .total {
+            font-weight: bold;
+            font-size: 1.1em;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Add this script at the beginning of the body -->
+<script>
+    // Check session status
+    if (!sessionStorage.getItem('sessionActive')) {
+        alert('Your session has expired. Please log in again.');
+        window.location.href = 'index.html';
+    }
+</script>
+    <div class="container">
+        <h1>Payment</h1>
+        
+        <div class="order-summary">
+            <h3 class="section-title">Order Summary</h3>
+            <div id="order-items">
+                <!-- Order items will be dynamically inserted here -->
+            </div>
+            <div class="total">
+                Total: $<span id="total-amount">0.00</span>
+            </div>
+        </div>
+        
+        <form id="payment-form" action="PaymentServ" method="post">
+            <div class="payment-section">
+                <h3 class="section-title">Payment Method</h3>
+                <div class="form-group">
+                    <label for="payment-method">Select Payment Method</label>
+                    <select id="payment-method" name="payment-method" required>
+                        <option value="">-- Select --</option>
+                        <option value="credit">Credit Card</option>
+                        <option value="debit">Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cash">Cash on Delivery</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="card-details" class="payment-section" style="display: none;">
+                <h3 class="section-title">Card Details</h3>
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="card-details">
+                    <div class="form-group">
+                        <label for="expiry-date">Expiry Date</label>
+                        <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="number" id="cvv" name="cvv" placeholder="123">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" name="card-name" placeholder="John Doe">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Complete Payment</button>
+        </form>
+    </div>
+
+    <script>
+        // Show/hide card details based on payment method
+        document.getElementById('payment-method').addEventListener('change', function() {
+            const cardDetails = document.getElementById('card-details');
+            if (this.value === 'credit' || this.value === 'debit') {
+                cardDetails.style.display = 'block';
+            } else {
+                cardDetails.style.display = 'none';
+            }
+        });
+
+        // Load order items from session (you'll need to implement this properly)
+        document.addEventListener('DOMContentLoaded', function() {
+    // Fetch order from server
+    fetch('GetOrderServ')
+        .then(response => response.json())
+        .then(order => {
+            const orderItemsContainer = document.getElementById('order-items');
+            let total = 0;
+            
+            if (order.length === 0) {
+                orderItemsContainer.innerHTML = '<p>No items in order</p>';
+                return;
+            }
+            
+            order.forEach(item => {
+                const itemTotal = item.quantity * item.price;
+                total += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <span>${item.quantity} × ${item.name}</span>
+                    <span>$${itemTotal.toFixed(2)}</span>
+                `;
+                orderItemsContainer.appendChild(itemElement);
+            });
+            
+            document.getElementById('total-amount').textContent = total.toFixed(2);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('order-items').innerHTML = 
+                '<p>Error loading order details</p>';
+        });
+});
+
+// Add form validation
+    document.getElementById('payment-form').addEventListener('submit', function(e) {
+        const method = document.getElementById('payment-method').value;
+        const cardSection = document.getElementById('card-details');
+        
+        if (method === 'credit' || method === 'debit') {
+            const cardNumber = document.getElementById('card-number').value;
+            const expiry = document.getElementById('expiry-date').value;
+            const cvv = document.getElementById('cvv').value;
+            const name = document.getElementById('card-name').value;
+            
+            if (!cardNumber || !expiry || !cvv || !name) {
+                e.preventDefault();
+                alert('Please fill in all card details');
+                return false;
+            }
+            
+            if (!/^\d{16}$/.test(cardNumber.replace(/\s/g, ''))) {
+                e.preventDefault();
+                alert('Please enter a valid 16-digit card number');
+                return false;
+            }
+            
+            if (!/^\d{3,4}$/.test(cvv)) {
+                e.preventDefault();
+                alert('Please enter a valid CVV (3-4 digits)');
+                return false;
+            }
+        }
+        return true;
+    });
+    </script>
+</body>
+</html>
